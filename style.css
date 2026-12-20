@@ -1,0 +1,24 @@
+:root{color-scheme:dark;--ink:#e5eef2;--sea:#68e5c0;--muted:#acbdc7;--rule:#30434d;--panel:#13212a}
+*{box-sizing:border-box}
+body{max-width:990px;padding:0 5%;margin:auto;box-sizing:content-box;background:#0b141c;color:var(--ink);font:17px/1.65 system-ui,sans-serif}
+a{color:var(--sea);text-underline-offset:.2em}a:hover{color:white}
+header,nav,footer,.actions{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+header,footer{padding:22px 0;border-bottom:1px solid var(--rule);justify-content:space-between}
+nav,footer{font-size:.92rem}
+header a,footer a,.actions a,section a{text-decoration:none}
+header nav a,footer a{color:var(--muted)}.logo{font:700 24px monospace}
+main{margin:clamp(36px,7vw,76px) auto 80px}aside{color:var(--muted);font:14px monospace}
+h1,h2,h3{line-height:1.18;text-wrap:balance;letter-spacing:-.035em}
+h1{font-size:clamp(2.3rem,5.6vw,3.7rem);margin:18px 0}
+h2{margin:2em 0 .7em;font-size:1.55rem}
+p,li{max-width:76ch}.lead{color:var(--muted);font-size:1.23rem;max-width:63ch}
+.actions{margin:30px 0 52px}.actions a{border:1px solid var(--rule);padding:10px 18px;border-radius:7px;font-weight:600}
+.actions a:first-child{background:var(--sea);color:#061d1c}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+section a{background:var(--panel);border-radius:8px;padding:20px;color:var(--muted);border:1px solid var(--rule);font-size:16px}
+section a:hover,.actions a:hover{border-color:var(--sea)}b{display:block;font:600 18px monospace;margin-bottom:.6em;color:var(--sea)}
+.toc{border-left:2px solid var(--sea);margin:2em 0}.headerlink{margin-left:.4em;font-size:.7em;color:var(--muted);text-decoration:none}
+code{color:#acdbff;font-size:.91em;overflow-wrap:anywhere}pre,.table{overflow:auto}
+pre{padding:20px;background:#061019;border:1px solid var(--rule);border-radius:8px;line-height:1.5}
+table{border-collapse:collapse;text-align:left}td,th{border:1px solid var(--rule);padding:10px 14px}
+th{background:var(--panel)}footer{border-top:1px solid var(--rule);border-bottom:0}

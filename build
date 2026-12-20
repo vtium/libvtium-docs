@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
+root=$PWD
+pin=$(cat revision)
+[[ $pin =~ ^[0-9a-f]{40}$ ]] || { echo 'Expected a full commit ID in revision' >&2; exit 1; }
+mkdir -p target
+work=$(mktemp -d "$root/target/build.XXXXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+if [[ $# == 1 ]]; then
+    git clone -q --no-checkout --no-local "$1" "$work/src"
+elif [[ $# == 0 ]]; then
+    git init -q "$work/src"
+    git -C "$work/src" fetch -q --depth=1 https://github.com/vtium/vtium.git "$pin"
+else
+    echo 'Usage: ./build [local-vtium-checkout]' >&2
+    exit 2
+fi
+git -C "$work/src" checkout -q --detach "$pin"
+cd "$work/src"
+test "$(git rev-parse HEAD)" = "$pin"
+export CARGO_TARGET_DIR="$work/rust"
+cargo test --locked --doc -p vtium-term
+RUSTDOCFLAGS="-D warnings -D rustdoc::broken_intra_doc_links" \
+    cargo doc --locked --no-deps --lib -p vtium-parse -p vtium-term -p vtium-image \
+    --features vtium-term/images,vtium-term/bidi
+mkdir "$work/site"
+mv "$work/rust/doc" "$work/site/api"
+cp LICENSE COPYING "$work/site/"
+python3 "$root/render.py" "$pin" "$work/site"
+cd "$root"
+if [[ -e target/site ]]; then mv target/site "$work/old"; fi
+mv "$work/site" target/site
